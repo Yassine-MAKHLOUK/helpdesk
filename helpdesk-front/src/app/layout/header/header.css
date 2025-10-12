@@ -1,0 +1,4 @@
+header {
+    background: #303547;
+    background: radial-gradient(circle farthest-corner at center center, #303547 0%, #090909 100%);
+}

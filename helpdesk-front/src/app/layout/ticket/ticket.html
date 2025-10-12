@@ -1,0 +1,103 @@
+<div class="container">
+  <mat-card>
+    <mat-card-header class="flex justify-between items-center">
+      <mat-card-title>Tickets</mat-card-title>
+      <button mat-raised-button color="primary" routerLink="/tickets/create">
+        <mat-icon>add</mat-icon>
+        Add a Ticket
+      </button>
+    </mat-card-header>
+
+    <mat-card-content>
+      <!-- Initial Loading Spinner -->
+     @if (loading && tickets.length === 0) { 
+        <div class="loading-spinner">
+            <mat-spinner class="max-w-8 max-h-8"></mat-spinner>
+            <p>Loading tickets...</p>
+        </div>
+    }
+
+     @if (error) {
+        <div class="error-message">
+            {{ error }}
+        </div>
+      }
+    @if (tickets.length > 0) {
+      <div class="tickets-group">
+        @for (ticket of tickets; track (ticket.id + '-' + $index)) {
+        <div class="card-container card-{{ $index}}">
+            <div id="{{ ticket.id }}" class="relative  flex flex-col my-6 bg-white shadow-sm border border-slate-200 rounded-lg w-96">      
+                <div class="mx-3 mb-0 border-b border-slate-200 pt-3 pb-2 px-1">
+                    <span>{{ $index + 1}}. </span>
+                    <span class="text-sm font-medium text-slate-600">
+                        {{ ticket.created_by?.name || 'N/A' }}
+                    </span>
+                </div>
+                
+                <div class="p-4">
+                    <h5 class="mb-2 text-slate-800 text-xl font-semibold">
+                    {{ ticket.title }}
+                    </h5>
+                    <p class="text-slate-600 leading-normal font-light">
+                    {{ ticket.description | slice:0:100 }}{{ ticket.description.length > 150 ? '...' : '' }}
+                    </p>
+                    <ng-container matColumnDef="assigned_to">
+                        {{ ticket.assigned_to?.name || 'Unassigned' }}
+                    </ng-container>
+                    <ng-container matColumnDef="created_at">
+                            {{ ticket.created_at | date:'medium' }}
+                        </ng-container>
+                </div>
+                <div class="mx-3 border-t border-slate-200 pb-3 pt-2 px-1 flex justify-between items-center">
+                  <div>
+                    <span class="text-sm text-slate-600 font-medium">
+                    <mat-chip [color]="getStatusColor(ticket.status)" selected>
+                                {{ ticket.status | titlecase }}
+                            </mat-chip>
+                    </span>
+                    <span class="text-sm text-slate-600 font-medium">
+                    <mat-chip [color]="getPriorityColor(ticket.priority)" selected>
+                                {{ ticket.priority | titlecase }}
+                            </mat-chip>
+                    </span>
+                  </div>
+                  <div>
+                    <button mat-icon-button title="View Ticket" (click)="viewTicket(ticket.id)">
+                      <mat-icon>visibility</mat-icon>
+                    </button>
+                    @if (userRole === 'admin' || (userRole === 'agent' )) {
+                    <button mat-icon-button title="Edit Ticket" color="primary" (click)="editTicket(ticket.id)">
+                      <mat-icon>edit</mat-icon>
+                    </button>
+                    }
+                    @if (userRole === 'admin') {
+                      <button mat-icon-button title="Delete Ticket" color="warn" (click)="deleteTicket(ticket.id)">
+                        <mat-icon>delete</mat-icon>
+                      </button>
+                    }
+                  </div>
+                </div>
+            </div>
+        </div>
+        }
+
+        <!-- Loading More Indicator -->
+        <div *ngIf="loading && tickets.length > 0" class="loading-more">
+          <mat-spinner diameter="30"></mat-spinner>
+          <span>Loading more tickets...</span>
+        </div>
+
+        <!-- No More Data Indicator -->
+        <div *ngIf="!hasMore && tickets.length > 0" class="no-more-data">
+          <p>No more tickets to load</p>
+        </div>
+
+        <!-- Empty State -->
+        <div *ngIf="!loading && tickets.length === 0 && !error" class="empty-state">
+          <p>No tickets found</p>
+        </div>
+      </div>
+    }
+    </mat-card-content>
+  </mat-card>
+</div>

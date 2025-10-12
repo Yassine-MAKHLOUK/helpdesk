@@ -1,0 +1,75 @@
+<section class="max-w-[85rem] px-4 py-10 sm:px-6 lg:px-8 lg:py-14 mx-auto">
+  <!-- Title -->
+  <div class="max-w-2xl mx-auto mb-10 lg:mb-14">
+    <h2 class="text-2xl font-bold md:text-4xl md:leading-tight dark:text-white">
+      FAQ
+    </h2>
+    <p class="mt-1 text-gray-600 dark:text-neutral-400">
+      Answers to the most frequently asked questions.
+    </p>
+  </div>
+
+  <!-- Accordion -->
+  <div class="max-w-2xl mx-auto divide-y divide-gray-200 dark:divide-neutral-700">
+    <div *ngFor="let item of faqs$ | async; let i = index"
+         class="hs-accordion hs-accordion-active:bg-gray-100 rounded-xl p-6 dark:hs-accordion-active:bg-white/10"
+         [id]="'heading-' + item.id">
+
+      <button appAccordionToggle
+              [panelId]="'panel-' + item.id"
+              class="hs-accordion-toggle group pb-3 inline-flex items-center justify-between gap-x-3 w-full md:text-lg font-semibold text-start text-gray-800 rounded-lg transition hover:text-gray-500 focus:outline-none focus:text-gray-500 dark:text-neutral-200 dark:hover:text-neutral-400 dark:focus:text-neutral-400"
+              [attr.aria-controls]="'panel-' + item.id">
+        <span>{{ item.title }}</span>
+
+        <!-- chevron -->
+        <svg class="hs-accordion-active:hidden block shrink-0 size-5 text-gray-600 group-hover:text-gray-500 dark:text-neutral-400"
+             fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m19 9-7 7-7-7" />
+        </svg>
+        <svg class="hs-accordion-active:block hidden shrink-0 size-5 text-gray-600 group-hover:text-gray-500 dark:text-neutral-400"
+             fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m5 15 7-7 7 7" />
+        </svg>
+      </button>
+
+      <div [id]="'panel-' + item.id"
+           class="hs-accordion-content overflow-hidden transition-[height] duration-300"
+           role="region"
+           [attr.aria-labelledby]="'heading-' + item.id"
+           style="height: 0">
+        <p class="text-gray-800 dark:text-neutral-200">
+          {{ item.content }}
+        </p>
+      </div>
+      <div class="flex justify-end space-x-2">
+
+        @if (userRole === 'admin') {
+        <button mat-icon-button color="primary" title="Edit FAQ" class="white-icon px-1" (click)="editFaq(item.id)">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pencil-icon lucide-pencil"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
+        </button>
+
+          <button mat-icon-button color="warn" title="Delete FAQ" class="white-icon px-1" (click)="deleteFaq(item.id)">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash-icon lucide-trash"><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading spinner -->
+  <div *ngIf="loading$ | async" class="flex justify-center py-4">
+    <svg class="animate-spin h-6 w-6 text-indigo-600" fill="none" viewBox="0 0 24 24">
+      <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+      <path class="opacity-75" fill="currentColor"
+            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"></path>
+    </svg>
+  </div>
+
+  <!-- Sentinel element observed by IntersectionObserver -->
+  <div id="scroll-sentinel" class="h-1"></div>
+
+  <!-- End message -->
+  <p *ngIf="(hasMore$ | async) === false" class="text-center text-sm text-gray-500 dark:text-neutral-400 py-4">
+    You've reached the end of the list.
+  </p>
+</section>
