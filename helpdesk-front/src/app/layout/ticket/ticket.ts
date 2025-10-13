@@ -9,10 +9,14 @@ import { MatChipsModule } from '@angular/material/chips';
 import { MatMenuModule } from '@angular/material/menu';
 import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
 import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { RouterModule } from '@angular/router';
+import { Route, Router, RouterModule } from '@angular/router';
 import { TicketModel } from '../../shared/models/ticket.model';
 import { Subscription } from 'rxjs';
 import { AuthService } from '../../core/services/auth.service';
+import { AdminService } from '../../core/services/admin.service';
+import { routes } from '../../app.routes';
+import { MatDialog, MatDialogModule } from '@angular/material/dialog';
+import { EditTicketComponent, TicketModalData } from '../../features/tickets/edit-ticket-component/edit-ticket-component';
 
 interface PaginatedResponse<T> {
   data: T[];
@@ -38,6 +42,7 @@ interface PaginatedResponse<T> {
   selector: 'app-ticket',
   imports: [
     CommonModule,
+    MatDialogModule ,
     RouterModule,
     MatTableModule,
     MatPaginatorModule,
@@ -66,16 +71,20 @@ export class Ticket implements OnInit, OnDestroy {
   
 
   constructor(
+    private router: Router,
     private ticketService: TicketsService,
     private authService: AuthService,
+    private adminService: AdminService,
+    private dialog: MatDialog,
     @Inject(PLATFORM_ID) private platformId: Object
   ) {
     this.isBrowser = isPlatformBrowser(this.platformId);
+    
   }
 
   ngOnInit(): void {
-    this.subscribeToTicketState();
     this.loadInitialTickets();
+    this.subscribeToTicketState();
 
     this.authService.getUserRole().subscribe(role => {
           this.userRole = role;
@@ -113,8 +122,8 @@ private initialLoadDone = false;
 loadInitialTickets(): void {
   this.error = '';
   this.ticketService.loadTickets(1, 6).subscribe({
-    next: () => {
-      this.initialLoadDone = true; // ✅ mark initial load as done
+    next: (res) => {
+      this.initialLoadDone = true;
     },
     error: (error) => {
       this.error = 'Failed to load tickets';
@@ -171,7 +180,52 @@ onWindowScroll(): void {
   trackByTicketId(index: number, ticket: TicketModel): number {
     return ticket.id;
   }
-  viewTicket(ticketId: number): void {}
-  editTicket(ticketId: number): void {}
-  deleteTicket(ticketId: number): void {}
+
+  
+  viewTicket(ticketId: number): void {
+  const ticket = this.tickets.find(t => t.id === ticketId);
+  if (ticket) {
+    this.dialog.open(EditTicketComponent, {
+      width: '600px',
+      data: {
+        ticket: ticket,
+        isEdit: false // View mode
+      } as TicketModalData
+    });
+  }
+}
+  
+  // Update the editTicket method:
+editTicket(ticketId: number): void {
+  const ticket = this.tickets.find(t => t.id === ticketId);
+    if (ticket) {
+      const dialogRef = this.dialog.open(EditTicketComponent, {
+        width: '600px',
+        data: {
+          ticket: ticket,
+          isEdit: true // Edit mode
+        } as TicketModalData
+      });
+
+      // Optional: Handle the result if needed
+      dialogRef.afterClosed().subscribe(result => {
+        if (result) {
+          console.log('Ticket updated successfully:', result);
+          // The service already updates the local state, but you can add additional logic here
+        }
+      });
+    }
+  }
+
+  deleteTicket(ticketId: number): void {
+    this.adminService.deleteTicket(ticketId).subscribe({
+      next: () => {
+        console.log('Ticket deleted successfully');
+        this.router.navigate([`/`]);
+      },
+      error: (error) => {
+        console.error('Error deleting ticket:', error);
+      }
+    });
+  }
 }

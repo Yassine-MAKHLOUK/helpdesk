@@ -6,6 +6,7 @@ import { isPlatformBrowser } from '@angular/common';
 import { Router } from '@angular/router';
 import { TicketModel } from '../../shared/models/ticket.model';
 import { AuthService } from './auth.service';
+import { User } from '../../shared/models/user.model';
 
 
 interface PaginatedResponse<T> {
@@ -32,8 +33,10 @@ interface PaginatedResponse<T> {
   providedIn: 'root'
 })
 export class AdminService {
+  private USERS_API_URL = `${environment.apiUrl}/admin/users`;
   private TICKETS_API_URL = `${environment.apiUrl}/admin/tickets`;
     private isBrowser: boolean;
+
   
     // State management for infinite scroll
     private ticketsSubject = new BehaviorSubject<TicketModel[]>([]);
@@ -134,5 +137,120 @@ export class AdminService {
     getCurrentTickets(): TicketModel[] {
       return this.ticketsSubject.value;
     }
+
+  // Update ticket
+  updateTicket(ticketId: number, updates: Partial<TicketModel>): Observable<TicketModel> {
+    const headers = new HttpHeaders({
+        'Authorization': `Bearer ${this.authService.getToken()}`,
+        'Accept': 'application/json',
+        'Content-Type': 'application/json'
+      });
+    return this.http.patch<TicketModel>(`${this.TICKETS_API_URL}/${ticketId}`, updates, { headers }).pipe(
+      tap(updatedTicket => {
+        // Update the local state with the modified ticket
+        const currentTickets = this.ticketsSubject.value;
+        const updatedTickets = currentTickets.map(ticket => 
+          ticket.id === ticketId ? { ...ticket, ...updatedTicket } : ticket
+        );
+        this.ticketsSubject.next(updatedTickets);
+      })
+    );
+  }
+  // Delete ticket
+  deleteTicket(id: number): Observable<void> {
+      const headers = new HttpHeaders({
+        'Authorization': `Bearer ${this.authService.getToken()}`,
+        'Accept': 'application/json',
+        'Content-Type': 'application/json'
+      });
+    return this.http.delete<void>(`${this.TICKETS_API_URL}/${id}`, { headers }).pipe(
+      catchError(err => {
+        console.error('Error deleting ticket:', err);
+        return throwError(() => err);
+      })
+    );
+  }
+
+
+  // ===========Users management  =========== //
+  /* --------------  state  -------------- */
+private usersSubject   = new BehaviorSubject<User[]>([]);
+private usersLoading   = new BehaviorSubject<boolean>(false);
+private usersHasMore   = new BehaviorSubject<boolean>(true);
+private usersPage      = new BehaviorSubject<number>(1);
+
+public users$   = this.usersSubject.asObservable();
+public uLoading$= this.usersLoading.asObservable();
+public uHasMore$= this.usersHasMore.asObservable();
+/* ------------------------------------- */
+
+/* same pattern as tickets – SSR safe */
+loadUsers(page = 1, perPage = 20): Observable<PaginatedResponse<User>> {
+  this.usersLoading.next(true);
+  this.usersPage.next(page);
+
+  const params = new HttpParams()
+    .set('page', page)
+    .set('per_page', perPage);
+
+  const headers = new HttpHeaders({
+    Authorization: `Bearer ${this.authService.getToken()}`
+  });
+
+  return this.http.get<PaginatedResponse<User>>(this.USERS_API_URL, { params, headers })
+    .pipe(
+      tap(res => {
+        this.usersSubject.next(res.data);
+        this.usersHasMore.next(res.meta.current_page < res.meta.last_page);
+        this.usersLoading.next(false);
+      }),
+      catchError(err => { this.usersLoading.next(false); return throwError(() => err); })
+    );
+}
+
+loadMoreUsers(): Observable<PaginatedResponse<User>> {
+  if (this.usersLoading.value || !this.usersHasMore.value) return EMPTY;
+
+  this.usersLoading.next(true);
+  const next = this.usersPage.value + 1;
+
+  const params = new HttpParams()
+    .set('page', next)
+    .set('per_page', '20');
+
+  const headers = new HttpHeaders({ Authorization: `Bearer ${this.authService.getToken()}` });
+
+  return this.http.get<PaginatedResponse<User>>(this.USERS_API_URL, { params, headers })
+    .pipe(
+      tap(res => {
+        if (res.data.length) {
+          this.usersSubject.next([...this.usersSubject.value, ...res.data]);
+        }
+        this.usersPage.next(next);
+        this.usersHasMore.next(res.meta.current_page < res.meta.last_page);
+        this.usersLoading.next(false);
+      }),
+      finalize(() => this.usersLoading.next(false))
+    );
+}
+
+/* CRUD helpers */
+createUser(payload: Partial<User>): Observable<User> {
+  return this.http.post<User>(this.USERS_API_URL, payload, {
+    headers: new HttpHeaders({ Authorization: `Bearer ${this.authService.getToken()}` })
+  });
+}
+
+updateUser(id: number, payload: Partial<User>): Observable<User> {
+  return this.http.patch<User>(`${this.USERS_API_URL}/${id}`, payload, {
+    headers: new HttpHeaders({ Authorization: `Bearer ${this.authService.getToken()}` })
+  });
+}
+
+deleteUser(id: number): Observable<void> {
+  return this.http.delete<void>(`${this.USERS_API_URL}/${id}`, {
+    headers: new HttpHeaders({ Authorization: `Bearer ${this.authService.getToken()}` })
+  });
+}
   
 }

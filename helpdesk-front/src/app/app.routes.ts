@@ -6,6 +6,9 @@ import { Register } from './features/home/register/register';
 import { authGuard } from './core/guards/auth-guard';
 import { Admin } from './features/admin/admin';
 import { agentAuthGuard } from './core/guards/agent-auth-guard';
+import { adminAuthGuard } from './core/guards/admin-auth-guard';
+import { NewTicketComponent } from './features/tickets/new-ticket-component/new-ticket-component';
+import { UsersManagementComponent } from './features/admin/users-management-component/users-management-component';
 
 export const routes: Routes = [
   {
@@ -29,7 +32,17 @@ export const routes: Routes = [
   {
     path: 'admin',
     component: Admin,
-    // canActivate: [authGuard]
+    canActivate: [adminAuthGuard]
+  },
+  {
+    path: 'users-management',
+    component: UsersManagementComponent,
+    canActivate: [adminAuthGuard]
+  },
+  {
+    path: 'add-ticket',
+    component: NewTicketComponent,
+    // canActivate: [authGuard, agentAuthGuard, adminAuthGuard]
   },
   {
     path: '**',

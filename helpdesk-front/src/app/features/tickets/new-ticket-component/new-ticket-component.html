@@ -1,0 +1,85 @@
+<form
+  [formGroup]="form"
+  (ngSubmit)="submit()"
+  class="max-w-2xl mx-auto bg-white dark:bg-gray-900 p-8 rounded-2xl shadow-lg space-y-6"
+>
+  <!-- Title -->
+  <div>
+    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-200 mb-1">Title</label>
+    <input
+      formControlName="title"
+      type="text"
+      placeholder="Ticket title"
+      class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 transition"
+    />
+  </div>
+
+  <!-- Description -->
+  <div>
+    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-200 mb-1">Description(at least 10 characters)</label>
+    <textarea
+      formControlName="description"
+      rows="4"
+      placeholder="What’s the issue?"
+      class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 resize-none"
+    ></textarea>
+  </div>
+
+  <!-- Status & Priority -->
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+    <div>
+      <label class="block text-sm font-semibold text-gray-700 dark:text-gray-200 mb-1">Status</label>
+      <select
+        formControlName="status"
+        class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+      >
+        <option value="open">Open</option>
+        <option value="closed">Closed</option>
+        <option value="resolved">Resolved</option>
+      </select>
+    </div>
+
+    <div>
+      <label class="block text-sm font-semibold text-gray-700 dark:text-gray-200 mb-1">Priority</label>
+      <select
+        formControlName="priority"
+        class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+      >
+        <option value="low">Low</option>
+        <option value="medium">Medium</option>
+        <option value="high">High</option>
+      </select>
+    </div>
+  </div>
+
+  <!-- Category -->
+  <div>
+    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-200 mb-1">Category</label>
+    <input
+      formControlName="category"
+      type="text"
+      placeholder="e.g. Billing, API, UI"
+      class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+    />
+  </div>
+
+  <!-- Assigned User -->
+  <div>
+    <label class="block text-sm font-semibold text-gray-700 dark:text-gray-200 mb-1">Assigned to (ID)</label>
+    <input
+      formControlName="assigned_to"
+      type="number"
+      placeholder="User ID"
+      class="w-full px-4 py-2 rounded-lg border border-gray-300 dark:border-gray-700 bg-gray-50 dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+    />
+  </div>
+
+  <!-- Submit -->
+  <button
+    type="submit"
+    [disabled]="form.invalid"
+    class="w-full py-3 px-4 rounded-lg font-semibold text-white bg-indigo-600 hover:bg-indigo-500 disabled:bg-gray-300 disabled:cursor-not-allowed transition transform active:scale-[0.98]"
+  >
+    Create Ticket
+  </button>
+</form>

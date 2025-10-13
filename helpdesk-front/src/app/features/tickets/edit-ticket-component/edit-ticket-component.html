@@ -1,0 +1,133 @@
+<div class="p-8 bg-gradient-to-br from-gray-50 to-white">
+  <!-- Header with accent border -->
+  <div class="border-l-4 border-primary-500 pl-4 mb-6">
+    <h2 mat-dialog-title class="text-2xl font-bold text-gray-800">
+      {{ data.isEdit ? 'Edit Ticket' : 'Ticket Details' }}
+    </h2>
+    <p class="text-sm text-gray-500 mt-1">
+      {{ data.isEdit ? 'Update ticket information' : 'View ticket details' }}
+    </p>
+  </div>
+  
+  <div mat-dialog-content class="overflow-visible">
+    <form #ticketForm="ngForm" class="flex flex-col gap-6">
+      <!-- Title with icon -->
+      <mat-form-field appearance="fill" class="modern-field">
+        <mat-label class="flex items-center gap-2">
+          <mat-icon class="material-icons-outlined text-lg">title</mat-icon>
+          Title
+        </mat-label>
+        <input matInput 
+               [(ngModel)]="formData.title" 
+               name="title" 
+               required
+               [readonly]="!data.isEdit"
+               class="modern-input">
+        <mat-icon matSuffix class="material-icons-outlined text-gray-400">badge</mat-icon>
+      </mat-form-field>
+
+      <!-- Description with icon -->
+      <mat-form-field appearance="fill" class="modern-field">
+        <mat-label class="flex items-center gap-2">
+          <mat-icon class="material-icons-outlined text-lg">description</mat-icon>
+          Description
+        </mat-label>
+        <textarea matInput 
+                  [(ngModel)]="formData.description" 
+                  name="description" 
+                  rows="4"
+                  [readonly]="!data.isEdit"
+                  class="modern-textarea"></textarea>
+        <mat-icon matSuffix class="material-icons-outlined text-gray-400">notes</mat-icon>
+      </mat-form-field>
+
+      <!-- Status & Priority in row on larger screens -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- Status with colored indicators -->
+        <mat-form-field appearance="fill" class="modern-field">
+          <mat-label class="flex items-center gap-2">
+            <mat-icon class="material-icons-outlined text-lg">flag</mat-icon>
+            Status
+          </mat-label>
+          <mat-select [(ngModel)]="formData.status" name="status" [disabled]="!data.isEdit">
+            <mat-option value="open" class="flex items-center gap-2">
+              <div class="w-2 h-2 rounded-full bg-green-500"></div>
+              Open
+            </mat-option>
+            <mat-option value="resolved" class="flex items-center gap-2">
+              <div class="w-2 h-2 rounded-full bg-purple-500"></div>
+              Resolved
+            </mat-option>
+            <mat-option value="closed" class="flex items-center gap-2">
+              <div class="w-2 h-2 rounded-full bg-gray-500"></div>
+              Closed
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <!-- Priority with colored indicators -->
+        <mat-form-field appearance="fill" class="modern-field">
+          <mat-label class="flex items-center gap-2">
+            <mat-icon class="material-icons-outlined text-lg">priority_high</mat-icon>
+            Priority
+          </mat-label>
+          <mat-select [(ngModel)]="formData.priority" name="priority" [disabled]="!data.isEdit">
+            <mat-option value="low" class="flex items-center gap-2">
+              <div class="w-2 h-2 rounded-full bg-gray-400"></div>
+              Low
+            </mat-option>
+            <mat-option value="medium" class="flex items-center gap-2">
+              <div class="w-2 h-2 rounded-full bg-yellow-500"></div>
+              Medium
+            </mat-option>
+            <mat-option value="high" class="flex items-center gap-2">
+              <div class="w-2 h-2 rounded-full bg-orange-500"></div>
+              High
+            </mat-option>
+            <mat-option value="urgent" class="flex items-center gap-2">
+              <div class="w-2 h-2 rounded-full bg-red-500"></div>
+              Urgent
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+      <!-- Assigned To -->
+      <!-- <mat-form-field appearance="fill" class="modern-field" *ngIf="data.isEdit">
+        <mat-label class="flex items-center gap-2">
+          <mat-icon class="material-icons-outlined text-lg">person</mat-icon>
+          Assigned To
+        </mat-label>
+        <input matInput 
+               [(ngModel)]="formData.assigned_to" 
+               name="assigned_to_id" 
+               type="number"
+               placeholder="Enter user ID"
+               class="modern-input">
+        <mat-icon matSuffix class="material-icons-outlined text-gray-400">person_search</mat-icon>
+      </mat-form-field> -->
+    </form>
+  </div>
+
+  <!-- Modern action buttons -->
+  <div mat-dialog-actions class="flex justify-end gap-3 mt-8 pt-6 border-t border-gray-100">
+    <button mat-stroked-button 
+            (click)="onCancel()"
+            class="px-6 py-2 border-2 border-gray-300 text-gray-700 hover:bg-gray-50 transition-colors">
+      <mat-icon class="material-icons-outlined mr-2">close</mat-icon>
+      Cancel
+    </button>
+    <button mat-raised-button 
+            color="primary" 
+            (click)="onSave()" 
+            [disabled]="!ticketForm.valid || loading"
+            *ngIf="data.isEdit"
+            class="px-6 py-2 bg-gradient-to-r from-primary-500 to-primary-600 hover:from-primary-600 hover:to-primary-700 text-white shadow-lg hover:shadow-xl transition-all">
+      <div class="flex items-center gap-2">
+        <mat-spinner diameter="16" *ngIf="loading" class="text-white"></mat-spinner>
+        <mat-icon class="material-icons-outlined" *ngIf="!loading">save</mat-icon>
+        <span>{{ loading ? 'Saving...' : 'Save Changes' }}</span>
+      </div>
+    </button>
+  </div>
+</div>

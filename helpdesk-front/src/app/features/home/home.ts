@@ -21,9 +21,30 @@ export class HomeComponent {
     private fb: FormBuilder,
     private authService: AuthService,
     private router: Router
-  ) {}
+  ) {
+
+        this.authService.getUserRole()?.subscribe(role => {
+      switch(role) {
+        case 'admin':
+          this.router.navigate(['/admin']);
+          break;
+        case 'agent':
+          this.router.navigate(['/agent']);
+          break;
+        case 'user':
+          this.router.navigate(['/user']);
+          break;
+        default:
+          this.router.navigate(['/']);
+          break;
+      }
+    });
+  }
 
   ngOnInit(): void {
+
+
+    
     this.loginForm = this.fb.group({
       email: ['', [Validators.required, Validators.email]],
       password: ['', [Validators.required, Validators.minLength(8)]]
@@ -53,9 +74,7 @@ export class HomeComponent {
               this.router.navigate(['/user']);
               break;
           }
-          this.authService.getUserRole()?.subscribe(role => {
-            console.log('User role:', role);
-          });
+          
         },
         error: (error) => {
           this.isLoading = false;

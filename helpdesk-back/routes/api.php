@@ -22,6 +22,7 @@ Route::middleware('auth:sanctum')->group(function () {
     });
 
     Route::get('/tickets',         [TicketController::class, 'myTickets']);
+    Route::post('/tickets',         [TicketController::class, 'store']);
     Route::get('/tickets/{id}',    [TicketController::class, 'showMyTicket']);
 
     Route::apiResource('/faqs', FAQController::class)->only(['index', 'show']);

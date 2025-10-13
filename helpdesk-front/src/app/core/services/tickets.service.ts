@@ -56,9 +56,12 @@ export class TicketsService {
   }
    private getApiUrl(): Observable<string> {
     return this.authService.getUserRole().pipe(
-      map(role => (role === 'admin' ? `${this.apiUrl}/admin/tickets`
-                                    : `${this.apiUrl}/tickets`)),
-      take(1)                                   // complete after first value
+      map(role =>
+        role === 'admin'  ? `${this.apiUrl}/admin/tickets`
+        : role === 'agent'? `${this.apiUrl}/agent/tickets`
+                          : `${this.apiUrl}/tickets`
+      ),
+      take(1)
     );
   }
 
@@ -124,6 +127,25 @@ export class TicketsService {
         return throwError(() => err);
       }),
       finalize(() => this.loadingSubject.next(false))
+    );
+  }
+
+  
+  /**
+   * Create a new ticket
+   */
+  createTicket(ticketData: any): Observable<TicketModel> {
+    const headers = new HttpHeaders({
+      Authorization: `Bearer ${this.authService.getToken()}`,
+      Accept: 'application/json',
+      'Content-Type': 'application/json'
+    });
+
+    return this.http.post<TicketModel>(`${this.apiUrl}/tickets`, ticketData, { headers }).pipe(
+      catchError(err => {
+        console.error('Error creating ticket:', err);
+        return throwError(() => err);
+      })
     );
   }
 

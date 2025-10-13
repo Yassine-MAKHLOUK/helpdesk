@@ -2,10 +2,18 @@
   <mat-card>
     <mat-card-header class="flex justify-between items-center">
       <mat-card-title>Tickets</mat-card-title>
-      <button mat-raised-button color="primary" routerLink="/tickets/create">
-        <mat-icon>add</mat-icon>
-        Add a Ticket
-      </button>
+      <div class="head-btns">
+        <button mat-raised-button color="primary" routerLink="/add-ticket">
+          <mat-icon>add</mat-icon>
+          Add a Ticket
+        </button>
+        @if (userRole === 'admin') {
+        <button class="mx-2" mat-raised-button color="primary" routerLink="/users-management">
+          <mat-icon>group_add</mat-icon>
+            Users
+        </button>
+      }
+      </div>
     </mat-card-header>
 
     <mat-card-content>
@@ -62,20 +70,20 @@
                     </span>
                   </div>
                   <div>
-                    <button mat-icon-button title="View Ticket" (click)="viewTicket(ticket.id)">
-                      <mat-icon>visibility</mat-icon>
-                    </button>
-                    @if (userRole === 'admin' || (userRole === 'agent' )) {
-                    <button mat-icon-button title="Edit Ticket" color="primary" (click)="editTicket(ticket.id)">
-                      <mat-icon>edit</mat-icon>
-                    </button>
-                    }
-                    @if (userRole === 'admin') {
-                      <button mat-icon-button title="Delete Ticket" color="warn" (click)="deleteTicket(ticket.id)">
-                        <mat-icon>delete</mat-icon>
-                      </button>
-                    }
-                  </div>
+  <button mat-icon-button title="View Ticket" (click)="viewTicket(ticket.id)">
+    <mat-icon>visibility</mat-icon>
+  </button>
+  @if (userRole === 'admin' || userRole === 'agent') {
+    <button mat-icon-button title="Edit Ticket" color="primary" (click)="editTicket(ticket.id)">
+      <mat-icon>edit</mat-icon>
+    </button>
+  }
+  @if (userRole === 'admin') {
+    <button mat-icon-button title="Delete Ticket" color="warn" (click)="deleteTicket(ticket.id)">
+      <mat-icon>delete</mat-icon>
+    </button>
+  }
+</div>
                 </div>
             </div>
         </div>

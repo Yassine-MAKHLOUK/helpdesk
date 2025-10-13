@@ -1,0 +1,299 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 8%;
+}
+/* Modern Page Header */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2rem 0 1.5rem;
+  margin-bottom: 2rem;
+  border-radius: 20px;
+  padding: 2rem;
+  margin: 0 -1rem 2rem;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.page-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+.page-header h1 {
+  color: white;
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin: 0;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  position: relative;
+  z-index: 1;
+}
+
+.page-header button {
+  /* background: rgba(255, 255, 255, 0.2) !important; */
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 12px;
+  padding: 0.75rem 1.5rem;
+  font-weight: 600;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  z-index: 1;
+}
+
+.page-header button:hover {
+  background: rgba(255, 255, 255, 0.3) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(255, 255, 255, 0.2);
+}
+
+/* Virtual Scroll Viewport */
+.user-grid {
+  height: calc(100vh - 200px);
+  border-radius: 20px;
+  padding: 1rem;
+}
+
+/* Modern User Cards */
+.user-card {
+  margin: 0.75rem;
+  border-radius: 16px !important;
+  border: none;
+  background: white;
+  box-shadow: 
+    0 4px 20px rgba(0, 0, 0, 0.08),
+    0 0 0 1px rgba(0, 0, 0, 0.02);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: hidden;
+  position: relative;
+}
+
+.user-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #667eea, #764ba2);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.user-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.15),
+    0 0 0 1px rgba(0, 0, 0, 0.03);
+}
+
+.user-card:hover::before {
+  transform: scaleX(1);
+}
+
+/* Avatar Styles */
+.avatar {
+  width: 56px !important;
+  height: 56px !important;
+  border-radius: 50% !important;
+  margin-right: 1rem;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 1.5rem;
+  font-weight: 700;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+  transition: all 0.3s ease;
+}
+
+.user-card:hover .avatar {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+}
+
+/* Card Content */
+mat-card-header {
+  padding: 1.5rem 1.5rem 0.5rem;
+  border-bottom: 1px solid #f1f5f9;
+  margin-bottom: 1rem;
+}
+
+mat-card-title {
+  font-size: 1.25rem !important;
+  font-weight: 600 !important;
+  color: #1e293b;
+  margin-bottom: 0.25rem !important;
+}
+
+mat-card-subtitle {
+  color: #64748b !important;
+  font-size: 0.9rem !important;
+}
+
+mat-card-content {
+  padding: 0 1.5rem 1rem;
+}
+
+/* Modern Chips */
+mat-chip-listbox {
+  margin-top: 0.5rem;
+}
+
+mat-chip {
+  border-radius: 20px !important;
+  font-weight: 500;
+  font-size: 0.75rem;
+  padding: 0.5rem 1rem;
+  border: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s ease;
+}
+
+mat-chip:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+mat-chip[color="accent"] {
+  background: linear-gradient(135deg, #f093fb, #f5576c) !important;
+  color: white !important;
+}
+
+mat-chip[color="warn"] {
+  background: linear-gradient(135deg, #ffd89b, #19547b) !important;
+  color: white !important;
+}
+
+/* Card Actions */
+mat-card-actions {
+  padding: 0 1rem 1rem !important;
+  margin: 0 !important;
+  border-top: 1px solid #f1f5f9;
+  padding-top: 1rem !important;
+}
+
+mat-card-actions button {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  transition: all 0.3s ease;
+  background: #f8fafc;
+  margin-left: 0.5rem !important;
+}
+
+mat-card-actions button:hover {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+mat-card-actions button:hover mat-icon {
+  color: white !important;
+}
+
+mat-card-actions mat-icon {
+  color: #64748b;
+  transition: color 0.3s ease;
+}
+
+/* Empty State */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 2rem;
+  text-align: center;
+  background: white;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  margin: 2rem 0;
+}
+
+.empty-state mat-icon {
+  font-size: 4rem;
+  width: 4rem;
+  height: 4rem;
+  color: #cbd5e1;
+  margin-bottom: 1rem;
+}
+
+.empty-state p {
+  font-size: 1.25rem;
+  color: #64748b;
+  font-weight: 500;
+  margin: 0;
+}
+
+/* Scrollbar Styling */
+.user-grid::-webkit-scrollbar {
+  width: 8px;
+}
+
+.user-grid::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 4px;
+}
+
+.user-grid::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  border-radius: 4px;
+}
+
+.user-grid::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #5a6fd8, #6a4190);
+}
+
+/* Loading Animation */
+.loader {
+  border-radius: 8px;
+  margin: 1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .page-header {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+    padding: 1.5rem;
+  }
+  
+  .page-header h1 {
+    font-size: 2rem;
+  }
+  
+  .user-grid {
+    padding: 0.5rem;
+  }
+  
+  .user-card {
+    margin: 0.5rem;
+  }
+}
+
+/* Animation for new cards */
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.user-card {
+  animation: cardEntrance 0.6s ease-out;
+}

@@ -1,0 +1,37 @@
+<h2 mat-dialog-title>{{ edit ? 'Edit' : 'Add' }} user</h2>
+
+    <form [formGroup]="form" (ngSubmit)="save()">
+      <mat-dialog-content>
+        <mat-form-field>
+          <mat-label>Name</mat-label>
+          <input matInput formControlName="name" />
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Email</mat-label>
+          <input matInput type="email" formControlName="email" />
+        </mat-form-field>
+
+        <mat-form-field>
+          <mat-label>Status</mat-label>
+          <mat-select formControlName="status">
+            <mat-option value="accepted">Accepted</mat-option>
+            <mat-option value="rejected">Rejected</mat-option>
+            <mat-option value="pending">Pending</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <!-- password only on create -->
+        <mat-form-field *ngIf="!edit">
+          <mat-label>Password</mat-label>
+          <input matInput type="password" formControlName="password" />
+        </mat-form-field>
+      </mat-dialog-content>
+
+      <mat-dialog-actions align="end">
+        <button mat-button type="button" (click)="ref.close()">Cancel</button>
+        <button mat-flat-button color="primary" [disabled]="form.invalid">
+          Save
+        </button>
+      </mat-dialog-actions>
+    </form>

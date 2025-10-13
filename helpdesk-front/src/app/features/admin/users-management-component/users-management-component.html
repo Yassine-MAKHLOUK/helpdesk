@@ -1,0 +1,71 @@
+<div class="container">
+    <a href="/" class="text-white mx-4"><mat-icon>home</mat-icon> Home</a>
+
+<header class="page-header">
+  <div class="header-content">
+    <h1>User Management</h1>
+    <p class="header-subtitle mt-4 text-white"></p>
+  </div>
+  <button mat-flat-button color="primary" (click)="add()" class="add-user-btn">
+    <mat-icon>person_add</mat-icon> Add New User
+  </button>
+</header>
+
+<cdk-virtual-scroll-viewport
+  itemSize="88"
+  class="user-grid"
+  (scrolledIndexChange)="onScroll()"
+  *ngIf="(users$ | async)!.length; else empty"
+>
+  <mat-card 
+    *cdkVirtualFor="let user of users$ | async; trackBy: trackById" 
+    class="user-card"
+    [class.admin-user]="user.role === 'admin'"
+  >
+    <mat-card-header>
+      <div mat-card-avatar class="avatar">{{ user.name.charAt(0) }}</div>
+      <div class="user-info">
+        <mat-card-title>{{ user.name }}</mat-card-title>
+        <mat-card-subtitle>
+          <mat-icon class="email-icon">email</mat-icon>
+          {{ user.email }}
+        </mat-card-subtitle>
+      </div>
+    </mat-card-header>
+
+    <mat-card-content>
+    <div class="role-chip">
+        {{ user.role }}
+    </div>
+      <mat-chip-listbox>
+        <mat-chip  class="verification-chip">
+          {{ user.status }}
+        </mat-chip>
+      </mat-chip-listbox>
+    </mat-card-content>
+
+    <mat-card-actions align="end">
+      <button mat-icon-button (click)="edit(user)" matTooltip="Edit User" class="action-btn edit-btn">
+        <mat-icon>edit</mat-icon>
+      </button>
+      <button mat-icon-button (click)="remove(user)" matTooltip="Delete User" class="action-btn delete-btn">
+        <mat-icon>delete</mat-icon>
+      </button>
+    </mat-card-actions>
+  </mat-card>
+</cdk-virtual-scroll-viewport>
+
+<ng-template #empty>
+  <div class="empty-state">
+    <div class="empty-icon">
+      <mat-icon>group</mat-icon>
+    </div>
+    <h3>No Users Found</h3>
+    <p class="mt-4">Get started by adding your first team member</p>
+    <button mat-raised-button color="primary" (click)="add()" class="empty-action-btn mt-8">
+      <mat-icon>person_add</mat-icon>
+      Add First User
+    </button>
+  </div>
+</ng-template>
+</div>
